@@ -1,0 +1,32 @@
+# Secrets & credentials — never commit these
+config.json
+*.pem
+*.key
+.env
+.env.*
+credentials
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Reports (auto-generated at runtime)
+reports/cloudtrail_findings.json
+reports/s3_findings.json
+reports/guardduty_sg_report.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

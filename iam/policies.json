@@ -1,0 +1,98 @@
+{
+  "ReadOnlyAnalystPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowReadOnlyAccess",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:ListBucket",
+          "cloudtrail:GetTrailStatus",
+          "cloudtrail:DescribeTrails",
+          "cloudtrail:LookupEvents",
+          "ec2:DescribeInstances",
+          "ec2:DescribeSecurityGroups",
+          "ec2:DescribeVpcs",
+          "iam:GetUser",
+          "iam:ListUsers",
+          "iam:GetRole",
+          "iam:ListRoles"
+        ],
+        "Resource": "*"
+      },
+      {
+        "Sid": "ExplicitDenyDestructive",
+        "Effect": "Deny",
+        "Action": [
+          "s3:DeleteObject",
+          "s3:DeleteBucket",
+          "ec2:TerminateInstances",
+          "iam:DeleteUser",
+          "iam:DeleteRole",
+          "cloudtrail:DeleteTrail",
+          "cloudtrail:StopLogging"
+        ],
+        "Resource": "*"
+      }
+    ]
+  },
+
+  "S3DataEngineerPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowS3DataOps",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject",
+          "s3:ListBucket",
+          "s3:GetBucketLocation",
+          "s3:GetBucketVersioning"
+        ],
+        "Resource": [
+          "arn:aws:s3:::data-engineering-*",
+          "arn:aws:s3:::data-engineering-*/*"
+        ]
+      },
+      {
+        "Sid": "DenyPublicBucketChanges",
+        "Effect": "Deny",
+        "Action": [
+          "s3:PutBucketAcl",
+          "s3:PutBucketPolicy",
+          "s3:DeleteBucketPolicy",
+          "s3:PutBucketPublicAccessBlock"
+        ],
+        "Resource": "*"
+      }
+    ]
+  },
+
+  "SecretsAccessRolePolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowSecretsAccess",
+        "Effect": "Allow",
+        "Action": [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
+        ],
+        "Resource": "arn:aws:secretsmanager:*:*:secret:prod/myapp/*"
+      },
+      {
+        "Sid": "DenySecretDeletion",
+        "Effect": "Deny",
+        "Action": [
+          "secretsmanager:DeleteSecret",
+          "secretsmanager:PutSecretValue",
+          "secretsmanager:UpdateSecret"
+        ],
+        "Resource": "*"
+      }
+    ]
+  }
+}
